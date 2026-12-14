@@ -1,0 +1,633 @@
+/* ---------- 1. WARNA & DASAR ---------- */
+:root {
+    --hijau-tua: #1e3b2c;
+    --hijau: #3f6b45;
+    --hijau-muda: #e4eddb;
+    --latar: #f5f8f1;
+    --cokelat: #3a2418;
+    --abu: #6b6258;
+    --garis: #dfe6d6;
+    --oranye: #f29a2e;
+    --merah: #b8372b;
+    --putih: #ffffff;
+    --lebar-sidebar: 250px;
+    --font-judul: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --font-isi: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-isi);
+    line-height: 1.55;
+    background: var(--latar);
+    color: var(--cokelat);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-judul);
+    margin: 0;
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+.menu-toggle:focus-visible + .topbar-admin .hamburger {
+    outline: 3px solid var(--oranye);
+    outline-offset: 2px;
+}
+
+
+/* ---------- 2. SIDEBAR + HAMBURGER ---------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    width: var(--lebar-sidebar);
+    height: 100vh;
+    overflow-y: auto;
+    padding: 28px 18px;
+    background: var(--hijau-tua);
+    color: var(--putih);
+    transition: transform 0.25s ease;
+}
+
+.sidebar h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.sidebar .peran {
+    margin: 2px 0 26px;
+    color: #a9c4a8;
+    font-size: 0.95rem;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar li {
+    margin-bottom: 4px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #e6efe0;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar a.aktif {
+    background: var(--oranye);
+    color: var(--cokelat);
+}
+
+.sidebar li.garis {
+    height: 1px;
+    margin: 14px 0;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.sidebar .logout {
+    color: #ffb4a8;
+}
+
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.topbar-admin {
+    display: none;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--putih);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-toggle:checked + .topbar-admin .hamburger span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle:checked + .topbar-admin .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle:checked + .topbar-admin .hamburger span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.tirai {
+    display: none;
+}
+
+
+/* ---------- 3. KONTEN UTAMA & BAR JUDUL ---------- */
+.main-content {
+    margin-left: var(--lebar-sidebar);
+    padding: 32px 36px 60px;
+    max-width: 1100px;
+}
+
+.main-content > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.main-content > header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--hijau-tua);
+}
+
+.pesan {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.pesan-sukses {
+    background: #dff0d8;
+    color: #26562c;
+}
+
+.pesan-gagal {
+    background: #f9dcd8;
+    color: #9c2a20;
+}
+
+
+/* ---------- 4. PANEL, TABEL, LABEL STATUS ---------- */
+.panel {
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--putih);
+    border-radius: 16px;
+    border: 1px solid var(--garis);
+    overflow-x: auto;
+}
+
+.panel h2 {
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--hijau-tua);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--garis);
+    vertical-align: middle;
+}
+
+th {
+    font-size: 0.9rem;
+    color: var(--abu);
+    font-weight: 700;
+    border-bottom: 2px solid var(--hijau-tua);
+    white-space: nowrap;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #f8fbf5;
+}
+
+.thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.link-edit,
+.link-hapus {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link-edit {
+    color: var(--hijau);
+}
+
+.link-hapus {
+    color: var(--merah);
+}
+
+.link-edit:hover,
+.link-hapus:hover {
+    text-decoration: underline;
+}
+
+.naik {
+    color: #2c7a38;
+    font-weight: 800;
+}
+
+.turun {
+    color: var(--merah);
+    font-weight: 800;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-ada {
+    background: var(--hijau-muda);
+    color: #25522d;
+}
+
+.badge-menipis {
+    background: #fdecc8;
+    color: #8a5300;
+}
+
+.badge-habis {
+    background: #f9dcd8;
+    color: #a12d22;
+}
+
+.badge-netral {
+    background: #e7e5e1;
+    color: #5c554c;
+}
+
+.catatan {
+    margin: 6px 0 0;
+    color: var(--abu);
+    font-size: 0.95rem;
+}
+
+
+/* ---------- 5. FORM & TOMBOL ---------- */
+.form-admin label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 700;
+}
+
+.form-admin input[type="text"],
+.form-admin input[type="number"],
+.form-admin input[type="date"],
+.form-admin input[type="password"],
+.form-admin input[type="search"],
+.form-admin select,
+.form-admin textarea,
+.cari {
+    width: 100%;
+    max-width: 520px;
+    padding: 10px 14px;
+    border: 2px solid #cfd9c4;
+    border-radius: 10px;
+    background: var(--putih);
+    color: var(--cokelat);
+    font-family: var(--font-isi);
+    font-size: 1rem;
+}
+
+.form-admin input:focus,
+.form-admin select:focus,
+.form-admin textarea:focus,
+.cari:focus {
+    border-color: var(--hijau);
+}
+
+.form-admin textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-admin input[type="file"] {
+    max-width: 520px;
+}
+
+.aksi-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.tombol {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--hijau-tua);
+    color: var(--putih);
+    border: none;
+    border-radius: 999px;
+    font-family: var(--font-isi);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tombol:hover {
+    background: var(--hijau);
+}
+
+.tombol-abu {
+    background: #e9eee4;
+    color: var(--cokelat);
+}
+
+.tombol-abu:hover {
+    background: #d9e1d1;
+}
+
+.tombol-bahaya {
+    background: var(--merah);
+}
+
+.tombol-bahaya:hover {
+    background: #962d22;
+}
+
+.main-content > header .tombol {
+    background: var(--oranye);
+    color: var(--cokelat);
+}
+
+.main-content > header .tombol:hover {
+    background: #d9811a;
+}
+
+.baris-cari {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.baris-cari .cari {
+    flex: 1;
+    min-width: 200px;
+}
+
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.thumb-besar {
+    width: 140px;
+    height: 140px;
+    margin-top: 10px;
+}
+
+.form-admin .cek {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-admin .cek input {
+    width: auto;
+}
+
+
+/* ---------- 6. DASHBOARD (KARTU ANGKA) ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cards .card {
+    padding: 20px 22px;
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 16px;
+}
+
+.cards .card h3 {
+    font-family: var(--font-isi);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--abu);
+}
+
+.cards .card p {
+    margin: 4px 0 0;
+    font-family: var(--font-judul);
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--hijau-tua);
+}
+
+.cards .card.perlu {
+    background: #fff3de;
+    border-color: #f4cf94;
+}
+
+.cards .card.perlu p {
+    color: #a65a00;
+}
+
+
+/* ---------- 7. HALAMAN LOGIN ---------- */
+.halaman-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--hijau-tua);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 36px 32px;
+    background: var(--putih);
+    border-radius: 22px;
+}
+
+.login-box h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--hijau-tua);
+}
+
+.login-box .sub {
+    margin: 2px 0 20px;
+    color: var(--abu);
+}
+
+.login-box .tombol {
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    background: var(--oranye);
+    color: var(--cokelat);
+}
+
+.login-box .tombol:hover {
+    background: #d9811a;
+}
+
+.login-box .form-admin input[type="text"],
+.login-box .form-admin input[type="password"] {
+    max-width: none;
+}
+
+.login-box .kembali {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+    color: var(--hijau);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-box .kembali:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- 8. RESPONSIF ---------- */
+/* ---------- Pesanan & Pengaturan ---------- */
+.filter-status { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-status a {
+  padding: 7px 14px; border-radius: 999px; background: #fff;
+  border: 1px solid #d5dfcb; color: var(--hijau-tua, #1e3b2c);
+  text-decoration: none; font-size: 14px;
+}
+.filter-status a.aktif { background: var(--hijau-tua, #1e3b2c); color: #fff; border-color: transparent; }
+.dua-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.dua-panel > .panel { margin-bottom: 16px; }
+.tabel-info { width: 100%; }
+.tabel-info th { background: none; border-bottom: 1px solid #e3eadb; text-align: left; width: 38%; font-weight: 600; vertical-align: top; }
+.tabel-info td { vertical-align: top; }
+.bukti { display: block; max-width: 100%; max-height: 360px; border-radius: 10px; border: 1px solid #d5dfcb; margin-bottom: 8px; }
+.qris-admin { display: block; max-width: 220px; width: 100%; border-radius: 10px; border: 1px solid #d5dfcb; margin-top: 8px; }
+td.kanan { text-align: right; font-weight: 600; }
+.baris-total-admin td { font-weight: 700; border-top: 2px solid #d5dfcb; }
+.angka-kecil { font-size: 20px !important; }
+@media (max-width: 800px) { .dua-panel { grid-template-columns: 1fr; } }
+
+@media (max-width: 800px) {
+    .topbar-admin {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 14px;
+        background: var(--hijau-tua);
+        color: var(--putih);
+    }
+
+    .brand-kecil {
+        font-family: var(--font-judul);
+        font-size: 1.2rem;
+        font-weight: 800;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .menu-toggle:checked ~ .sidebar {
+        transform: translateX(0);
+    }
+
+    .menu-toggle:checked ~ .tirai {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        background: rgba(20, 30, 24, 0.55);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 22px 16px 48px;
+    }
+
+    .main-content > header h1 {
+        font-size: 1.6rem;
+    }
+
+    .panel {
+        padding: 18px 14px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards .card p {
+        font-size: 2.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
